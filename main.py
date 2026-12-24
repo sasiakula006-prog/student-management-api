@@ -26,7 +26,7 @@ def home():
 
 @app.get("/health")
 def health_check():
-    return {"status" : "healthy"}
+    return {"status" : "online"}
 
 @app.middleware("http")
 async def a_middleware(request : Request , call_next):
