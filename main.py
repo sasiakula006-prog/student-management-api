@@ -24,6 +24,9 @@ app.add_middleware(CORSMiddleware,
 def home():
     return {"message": "Welcome to Student Management API"}
 
+@app.get("/health")
+def health_check():
+    return {"status" : "healthy"}
 
 @app.middleware("http")
 async def a_middleware(request : Request , call_next):
