@@ -1,7 +1,8 @@
-from fastapi import FastAPI,middleware,Request
+from fastapi import FastAPI,Request
 from fastapi.middleware.cors import CORSMiddleware
 from routers import students as student_router
 from routers import auth as auth_router
+from logging_config import logger
 
 origins = [
     "http://localhost:3000"
@@ -34,3 +35,9 @@ async def a_middleware(request : Request , call_next):
     response = await call_next(request)
     print(f'Response sent: {response.status_code}')
     return response
+
+@app.get("/test-log")
+def test_log():
+    logger.info("Test endpoint accessed")
+    logger.warning("This is a warning")
+    return {"message": "Check terminal"}

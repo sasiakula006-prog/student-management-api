@@ -69,7 +69,7 @@ def admin_token():
 def student():
     db = TestSessionLocal()
 
-    s = Student(
+    s = Student(id=1,
         name="Bavanish",
         age=20,
         department="Metallurgy",
