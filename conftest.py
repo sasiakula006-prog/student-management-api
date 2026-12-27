@@ -7,14 +7,19 @@ import pytest
 from sql_models import User,Student
 from jwt_handler import create_access_token
 from security import hash_password
+from dotenv import load_dotenv
+
+import os
+
+load_dotenv("sms.env")
 
 db_url = URL.create(
     drivername="mysql+pymysql",
-    username="root",
-    password="sasi@2006",
-    host="localhost",
-    port=3306,
-    database="student_management_test"
+    username= os.getenv("TEST_DB_USERNAME"),
+    password=os.getenv("TEST_DB_PAAWORD"),
+    host=os.getenv("BD_HOST"),
+    port=(os.getenv("DB_PORT", "3306")),
+    database=os.getenv("TEST_DB_NAME")
 )
 
 engine = create_engine(url=db_url)
