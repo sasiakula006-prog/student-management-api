@@ -71,10 +71,14 @@ def logout_user(refresh_token : RefreshTokenRequest, db : Annotated[Session,Depe
 def change_role(user_id : Annotated[int,Path(ge=1)], role: UserRoleUpdate, admin : Annotated[User,Depends(req_admin)], db : Annotated[Session,Depends(get_db)]):
     try:
         result = auth_service.change_user_role(db, admin, user_id, role.role.value)
+        logger.info("Role changed : user id= %s", user_id)
         return result
     except ValueError as e:
+        logger.warning("Role change failed: %s", str(e))
         raise HTTPException(status_code=404, detail= str(e))
     except PermissionError as e:
+        logger.warning("Role change failed: %s", str(e))
         raise HTTPException(status_code=403, detail= str(e))
     except Exception:
+        logger.exception("Unexpected error during user role change")
         raise HTTPException(status_code= 500, detail='Role was not changed')

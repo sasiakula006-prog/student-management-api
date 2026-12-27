@@ -8,17 +8,25 @@ from sql_models import User,Student
 from jwt_handler import create_access_token
 from security import hash_password
 from dotenv import load_dotenv
+from logging_config import logger
 
 import os
 
 load_dotenv("sms.env")
 
+required_vars = ["TEST_DB_USERNAME", "TEST_DB_PASSWORD", "DB_HOST", "TEST_DB_NAME"]
+
+for var in required_vars:
+    if not os.getenv(var):
+        logger.warning("%s is not set", var)
+        raise RuntimeError(f"{var} is not set")
+
 db_url = URL.create(
     drivername="mysql+pymysql",
     username= os.getenv("TEST_DB_USERNAME"),
-    password=os.getenv("TEST_DB_PAAWORD"),
+    password=os.getenv("TEST_DB_PASSWORD"),
     host=os.getenv("BD_HOST"),
-    port=(os.getenv("DB_PORT", "3306")),
+    port= int(os.getenv("DB_PORT", "3306")),
     database=os.getenv("TEST_DB_NAME")
 )
 

@@ -30,11 +30,15 @@ def health_check():
     return {"status" : "online"}
 
 @app.middleware("http")
-async def a_middleware(request : Request , call_next):
-    print(f'Request received: {request.method} {request.url.path}')
-    response = await call_next(request)
-    print(f'Response sent: {response.status_code}')
-    return response
+async def a_middleware(request: Request, call_next):
+    logger.info("Request received: %s %s", request.method, request.url.path)
+    try:
+        response = await call_next(request)
+        logger.info("Response sent: %s", response.status_code)
+        return response
+    except Exception:
+        logger.exception("Unhandled error processing request")
+        raise
 
 @app.get("/test-log")
 def test_log():
