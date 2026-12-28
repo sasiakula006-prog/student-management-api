@@ -39,9 +39,3 @@ async def a_middleware(request: Request, call_next):
     except Exception:
         logger.exception("Unhandled error processing request")
         raise
-
-@app.get("/test-log")
-def test_log():
-    logger.info("Test endpoint accessed")
-    logger.warning("This is a warning")
-    return {"message": "Check terminal"}
