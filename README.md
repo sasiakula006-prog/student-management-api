@@ -195,3 +195,45 @@ GitHub: [sasiakula006-prog](https://github.com/sasiakula006-prog)
 ---
 
 *This project is developed as a practical backend engineering project to demonstrate Python API development, database management, authentication, and software architecture.*
+
+## 🐳 Running with Docker
+
+### Prerequisites
+- Docker Desktop
+- Docker Engine running
+
+### Build Docker Image
+
+```bash
+docker build -t student-api .
+```
+
+### Run Docker Container
+
+```bash
+docker run -d -p 8000:8000 --name student-container --env-file sms.env -e DB_HOST=host.docker.internal student-api
+```
+
+### Access API Documentation
+
+Open:
+
+http://localhost:8000/docs
+
+### Useful Docker Commands
+
+```bash
+# View running containers
+docker ps
+
+# View container logs
+docker logs student-container
+
+# Stop container
+docker stop student-container
+
+# Remove container
+docker rm student-container
+```
+
+**Note:** Create your own `sms.env` file with the required database credentials and SECRET_KEY. Never commit environment files or secrets to GitHub.
