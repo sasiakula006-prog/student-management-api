@@ -36,7 +36,7 @@ def create_student(student : StudentCreate,db : Annotated[Session,Depends(get_db
 def get_students(*,pag : Annotated[dict,Depends(get_pagination)],
                 department: Annotated[str|None, Query()] = None, 
                 min_age: Annotated[int|None, Query()] = None,
-                search: Annotated[str|None, Query()] = None, 
+                search: Annotated[str|None, Query(description="you can serch by name or by email")] = None, 
                 sort_by: Annotated[str|None, Query(pattern="^(id|name|age)$")] = None,
                 order: Annotated[str, Query(pattern="^(asc|desc)$")] = "asc",
                 db: Annotated[Session,Depends(get_db)], 
