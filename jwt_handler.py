@@ -7,12 +7,19 @@ from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
 
 from dotenv import load_dotenv
+from pathlib import Path
+
+def get_secret(file_env_name: str):
+    file_path = os.getenv(file_env_name)
+
+    if file_path:
+        return Path(file_path).read_text().strip()
+
+    raise RuntimeError("Secret is not set")
 
 load_dotenv("sms.env")
 
-SECRET_KEY = os.getenv("SECRET_KEY")
-if not SECRET_KEY:
-    raise RuntimeError("SECRET_KEY is not set")
+SECRET_KEY = get_secret("SECRET_KEY_FILE")
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30

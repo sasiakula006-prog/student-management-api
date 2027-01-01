@@ -6,3 +6,6 @@ __pycache__/
 *.log
 sms.env
 .env
+secrets/
+migrations_old_backup/
+*.sqlgit status

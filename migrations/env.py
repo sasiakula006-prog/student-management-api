@@ -6,7 +6,7 @@ from sqlalchemy import pool
 from alembic import context
 
 from database import engine
-from sql_models import Base,Student,User
+from sql_models import Base,Student,User,RefreshToken
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -56,5 +56,4 @@ if context.is_offline_mode():
 else:
     run_migrations_online()
 
-print(Base.metadata.tables["users"].constraints)
-print(Base.metadata.tables["refresh_tokens"].indexes)
+

@@ -26,7 +26,12 @@ class User(Base):
     id : Mapped[int] = mapped_column(Integer, primary_key=True)
     email : Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
     hased_password : Mapped[str] = mapped_column(String(255), nullable=False)
-    role : Mapped[str] = mapped_column(String(50),default='student',nullable=False)
+    role: Mapped[str] = mapped_column(
+        String(50),
+        default='student',
+        server_default='student',
+        nullable=False
+        )
     refresh_tokens : Mapped[list["RefreshToken"]] = relationship(back_populates="user",cascade="all, delete-orphan")
     
     __table_args__ = (

@@ -1,0 +1,53 @@
+secrets:
+  mysql_root_password:
+    file: ./secrets/mysql_root_password.txt
+  db_password:
+    file: ./secrets/db_password.txt
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+services:
+  db:
+    image: mysql:8.4
+    container_name: student-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_DATABASE: student_management
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    secrets:
+      - mysql_root_password
+      - db_password
+
+  api:
+    build: .
+    container_name: student-api
+    restart: always
+    env_file:
+      - sms.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      SECRET_KEY_FILE: /run/secrets/jwt_secret
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    secrets:
+      - db_password
+      - jwt_secret
+
+volumes:
+  mysql_data:

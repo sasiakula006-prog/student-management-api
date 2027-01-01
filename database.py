@@ -3,11 +3,19 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine,URL
 from sqlalchemy.orm import sessionmaker
+from pathlib import Path
+
 from logging_config import logger
 
 load_dotenv("sms.env")
 
-required_vars = ["DB_USERNAME", "DB_PASSWORD", "DB_HOST", "DB_NAME"]
+def get_secret(file_env_name: str):
+    file_path = os.getenv(file_env_name)
+    if file_path:
+        return Path(file_path).read_text().strip()
+    raise RuntimeError("password is not set")
+
+required_vars = ["DB_USERNAME", "DB_HOST", "DB_NAME"]
 
 for var in required_vars:
     if not os.getenv(var):
@@ -17,7 +25,7 @@ for var in required_vars:
 db_url = URL.create(
     drivername="mysql+pymysql",
     username= os.getenv("DB_USERNAME"),
-    password= os.getenv("DB_PASSWORD"),
+    password= get_secret("DB_PASSWORD_FILE"),
     host= os.getenv("DB_HOST"),
     port= int(os.getenv("DB_PORT","3306")),
     database= os.getenv("DB_NAME")
